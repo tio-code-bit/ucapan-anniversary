@@ -1289,3 +1289,87 @@ button {
   .lightbox-prev { left: 8px; }
   .lightbox-next { right: 8px; }
 }
+
+/* ==================== HP: desain sama, posisi disesuaikan ==================== */
+.memories-viewport { touch-action: pan-y pinch-zoom; }
+.letter-card { max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); overflow-y: auto; }
+
+@media (max-width: 600px) {
+  .hero-section { padding: 80px 14px 100px; }
+  .hero-content { transform: none; }
+  .hero-title { font-size: clamp(2.4rem, 12vw, 3.4rem); }
+
+  /* Cerita: teks di atas, buket di kiri, polaroid + surat di kanan */
+  .story-section { padding: 76px 0 80px; }
+  .story-grid { grid-template-columns: 1fr 1.15fr; column-gap: 12px; }
+  .story-text-col { grid-column: 1 / -1; grid-row: 1; }
+  .story-bouquet-wrap { grid-column: 1; grid-row: 2; order: 0; }
+  .story-media-col { grid-column: 2; grid-row: 2; }
+  .story-bouquet { width: 100%; }
+  .story-polaroid { width: 100%; }
+  .dh-1 { top: 9%; left: 8%; } .dh-2 { top: 52%; left: 5%; }
+  .dh-3 { top: 7%; right: 8%; } .dh-4 { bottom: 14%; right: 4%; }
+
+  /* Galeri: dua polaroid, panah tetap di kiri dan kanan */
+  .section-heading { font-size: 2.1rem; }
+  .memories-carousel-wrap { width: 100%; gap: 0; padding: 0 8px; }
+  .memories-viewport { min-width: 0; padding: 22px 6px 30px; }
+  .memories-track { gap: 12px; }
+  .memory-polaroid { flex: 0 0 calc((100% - 12px) / 2); padding: 7px 7px 14px; }
+  .memory-polaroid .polaroid-caption { font-size: 0.95rem; }
+  .carousel-nav { width: 34px; height: 34px; z-index: 6; }
+  .hanging-stars .hs-3, .hanging-stars .hs-4 { display: flex; }
+  .hanging-stars { transform: scale(0.8); transform-origin: top center; width: 125%; left: -12.5%; }
+
+  /* Alasan: kartu 2x2, beruang di kiri bawah, tulip di kanan bawah */
+  .why-layout { grid-template-columns: 1fr 1fr; align-items: end; }
+  .reasons-grid { grid-column: 1 / -1; grid-row: 1; grid-template-columns: 1fr 1fr; gap: 28px 12px; }
+  .why-mascot-wrap { grid-column: 1; grid-row: 2; order: 0; }
+  .why-tulips { display: flex; grid-column: 2; grid-row: 2; }
+  .why-mascot { width: 100%; max-width: 170px; }
+  .flip-card, .flip-card-inner { min-height: 210px; }
+  .flip-front { font-size: 0.88rem; }
+  .flip-face { padding: 26px 10px 14px; }
+  .flip-back { font-size: 0.8rem; overflow-y: auto; }
+}
+
+@media (hover: none) {
+  .memory-polaroid:hover { transform: rotate(var(--rot, 0deg)); box-shadow: var(--shadow-polaroid); }
+  .flip-card:hover { transform: rotate(var(--card-rot, 0deg)); }
+}
+
+/* ==================== HP: satu bagian = satu slide ==================== */
+@media (max-width: 600px) and (orientation: portrait) {
+  html { scroll-snap-type: y mandatory; }
+  .section {
+    min-height: 100vh; min-height: 100svh;
+    scroll-snap-align: start; scroll-snap-stop: always;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .hero-section, .forever-section { flex-direction: row; align-items: center; }
+  .section > .container, .section > .memories-carousel-wrap { flex-shrink: 0; margin-left: auto; margin-right: auto; }
+
+  .story-section { padding: 48px 0 56px; }
+  .story-grid { row-gap: 14px; }
+  .story-paragraph { font-size: 0.95rem; line-height: 1.5; }
+  .mini-heart-sep { margin: 4px 0 6px; }
+  .heading-swash { margin-bottom: 8px; }
+  .story-media-col { gap: 8px; }
+
+  .why-section { padding: 40px 0 52px; }
+  .why-header { margin-bottom: 14px; }
+  .why-layout { row-gap: 8px; }
+  .reasons-grid { gap: 22px 10px; }
+  .flip-card, .flip-card-inner { min-height: 156px; }
+  .flip-face { padding: 22px 8px 10px; }
+  .flip-front { font-size: 0.8rem; line-height: 1.35; }
+  .flip-back { font-size: 0.74rem; line-height: 1.35; justify-content: safe center; }
+  .flip-back-label { font-size: 1rem; margin-bottom: 2px; }
+  .why-mascot { max-width: 104px; }
+  .why-tulips svg { width: 70px; height: 84px; }
+}
+
+/* beri ruang agar judul tidak tertutup tombol musik */
+@media (max-width: 600px) and (orientation: portrait) {
+  .story-section, .why-section { padding-top: 66px; }
+}

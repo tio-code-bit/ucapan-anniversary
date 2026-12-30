@@ -256,7 +256,7 @@ function renderMemories() {
 
 function getVisibleCardsCount() {
   const w = window.innerWidth;
-  if (w <= 480) return 1;
+  if (w <= 600) return 2;
   if (w <= 768) return 2;
   if (w <= 1024) return 3;
   return 4;
@@ -711,6 +711,25 @@ document.addEventListener('DOMContentLoaded', () => {
     updateCarousel();
   });
 
+  // Geser dengan jari (galeri & pratinjau foto)
+  const onSwipe = (el, go) => {
+    let x = 0, y = 0;
+    el?.addEventListener('touchstart', (e) => {
+      x = e.touches[0].clientX;
+      y = e.touches[0].clientY;
+    }, { passive: true });
+    el?.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - x;
+      const dy = e.changedTouches[0].clientY - y;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  };
+  onSwipe(document.getElementById('memoriesViewport'), (dir) => {
+    memIndex += dir;
+    updateCarousel();
+  });
+  onSwipe(document.querySelector('.lightbox-card'), (dir) => openLightbox(activeLightboxIdx + dir));
+
   // Lightbox controls
   const lightbox = document.getElementById('lightbox');
   document.getElementById('lightboxClose')?.addEventListener('click', closeLightbox);
@@ -736,3 +755,22 @@ document.addEventListener('DOMContentLoaded', () => {
     showToast('Always together, forever with you! ♡');
   });
 });
+
+/* HP: kecilkan isi slide jika layarnya terlalu pendek */
+function fitSlides() {
+  const slideMode = window.matchMedia('(max-width: 600px) and (orientation: portrait)').matches;
+  document.querySelectorAll('#our-story, #why-love').forEach((section) => {
+    const parts = section.querySelectorAll(':scope > .container');
+    parts.forEach((el) => (el.style.zoom = ''));
+    if (!slideMode) return;
+    const style = getComputedStyle(section);
+    const room = window.innerHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom);
+    let need = 0;
+    parts.forEach((el) => {
+      need += el.offsetHeight + parseFloat(getComputedStyle(el).marginBottom);
+    });
+    if (need > room) parts.forEach((el) => (el.style.zoom = Math.max(0.7, room / need)));
+  });
+}
+window.addEventListener('load', fitSlides);
+window.addEventListener('resize', fitSlides);
