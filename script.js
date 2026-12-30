@@ -10,8 +10,8 @@ const CONFIG = {
   heroQuote: '“Terima kasih sudah selalu ada, di setiap saat.” ♡',
 
   // Tanggal jadian (format YYYY-MM-DD dipakai untuk hitung otomatis jumlah hari)
-  anniversaryISO: '2025-12-30',
-  anniversaryDateLabel: '30 Desember 2025',
+  anniversaryISO: '2026-12-30',
+  anniversaryDateLabel: '30 Desember 2026',
 
   // Section 2: Our Story
   storyTitle: 'Our Story',
