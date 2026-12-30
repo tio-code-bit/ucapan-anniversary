@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Anniversary ♡ My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Pacifico&family=Quicksand:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Particle & Fireworks Canvas -->
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Music Control -->
+  <button
+    id="musicBtn"
+    class="music-btn"
+    type="button"
+    aria-label="Putar atau hentikan musik latar"
+    aria-pressed="false"
+  >
+    <span class="music-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </span>
+    <span class="music-label">Play Music</span>
+    <span class="music-state" id="musicState" aria-hidden="true">♪</span>
+  </button>
+
+  <!-- Optional custom audio file (configured via CONFIG.musicUrl in script.js) -->
+  <audio id="bgAudio" loop preload="none"></audio>
+
+  <main>
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="hero" class="section hero-section">
+      <div class="hero-bg parallax-layer" data-speed="0.22" aria-hidden="true">
+        <img src="assets/hero-bg.jpg" alt="" class="bg-img hero-bg-img" />
+      </div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="stars-layer" id="heroStars" aria-hidden="true"></div>
+      <div class="hearts-layer" id="heroHearts" aria-hidden="true"></div>
+      <div class="petals-layer" id="heroPetals" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="hero-title-wrap fade-in-up">
+          <!-- Neon cloud outline matching reference -->
+          <svg class="neon-cloud-svg" viewBox="0 0 540 240" fill="none" aria-hidden="true">
+            <defs>
+              <filter id="neonPink" x="-25%" y="-25%" width="150%" height="150%">
+                <feGaussianBlur stdDeviation="5" result="blur1" />
+                <feGaussianBlur stdDeviation="11" result="blur2" />
+                <feMerge>
+                  <feMergeNode in="blur2" />
+                  <feMergeNode in="blur1" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+            <path
+              d="M95 156 C55 156, 36 120, 62 92 C70 46, 132 34, 174 58 C210 14, 314 14, 356 60 C406 42, 466 64, 468 112 C498 124, 496 164, 462 174"
+              stroke="#ff9ed2"
+              stroke-width="3.2"
+              stroke-linecap="round"
+              filter="url(#neonPink)"
+              opacity="0.88"
+            />
+          </svg>
+
+          <h1 class="hero-title">
+            <span id="heroTitleText">Happy Anniversary</span>
+            <span class="title-heart" aria-hidden="true">♡</span>
+          </h1>
+          <p class="hero-subtitle">
+            <span class="sub-line" aria-hidden="true"></span>
+            <span id="heroSubtitleText">My Love</span>
+            <span class="sub-line" aria-hidden="true"></span>
+          </p>
+        </div>
+
+        <p class="hero-quote fade-in-up delay-1" id="heroQuoteText">
+          “Terima kasih sudah selalu ada, di setiap langkahku.” ♡
+        </p>
+
+        <a href="#our-story" class="glow-pill-btn scroll-down-btn fade-in-up delay-2" id="scrollDownBtn">
+          <span>Scroll Down</span>
+          <span class="arrow-bounce" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Fluffy Cloud Divider into Our Story -->
+      <div class="cloud-divider cloud-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path
+            d="M0,78 C55,22 140,18 210,64 C265,24 355,26 420,66 C485,18 590,14 660,58 C735,16 835,18 905,62 C975,20 1075,24 1140,66 C1215,18 1310,20 1380,62 C1410,42 1430,45 1440,54 L1440,120 L0,120 Z"
+            fill="#ffd2e7"
+          />
+          <path
+            d="M0,92 C60,40 150,38 220,78 C295,36 390,38 455,80 C530,36 635,34 710,76 C790,34 890,38 960,80 C1040,36 1140,40 1210,80 C1285,38 1375,42 1440,76 L1440,120 L0,120 Z"
+            fill="#ffe4f1"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 2. OUR STORY ==================== -->
+    <section id="our-story" class="section story-section">
+      <div class="section-clouds-bg" aria-hidden="true"></div>
+      <div class="floating-deco deco-hearts" aria-hidden="true">
+        <span class="doodle-heart dh-1">♡</span>
+        <span class="doodle-heart dh-2">♡</span>
+        <span class="doodle-heart dh-3">♡</span>
+        <span class="doodle-heart dh-4">♡</span>
+      </div>
+
+      <!-- Decorative Pink Bow (Top Left) -->
+      <div class="story-bow float-slow" aria-hidden="true">
+        <svg viewBox="0 0 140 90" width="110" height="70" fill="none">
+          <path d="M70 42 C48 16, 12 10, 14 38 C16 62, 48 54, 70 44 Z" fill="#ff9ac4" stroke="#a6436e" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M70 42 C92 16, 128 10, 126 38 C124 62, 92 54, 70 44 Z" fill="#ff9ac4" stroke="#a6436e" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M62 46 L38 82 L56 76 L68 50" fill="#f58ab8" stroke="#a6436e" stroke-width="2.3" stroke-linejoin="round" />
+          <path d="M78 46 L102 82 L84 76 L72 50" fill="#f58ab8" stroke="#a6436e" stroke-width="2.3" stroke-linejoin="round" />
+          <circle cx="70" cy="43" r="10" fill="#ffb8d7" stroke="#a6436e" stroke-width="2.5" />
+          <path d="M40 30 Q26 26 26 36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+          <path d="M100 30 Q114 26 114 36" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+        </svg>
+      </div>
+
+      <div class="container story-grid">
+        <!-- Left Bouquet Decoration -->
+        <div class="story-bouquet-wrap reveal-item">
+          <img
+            src="assets/story-bouquet.png"
+            alt="Buket mawar pink pastel"
+            class="story-bouquet float-gentle"
+          />
+        </div>
+
+        <!-- Center Story Copy -->
+        <div class="story-text-col reveal-item">
+          <h2 class="section-heading story-heading">
+            <span id="storyTitleText">Our Story</span>
+            <span class="heading-heart" aria-hidden="true">♡</span>
+          </h2>
+          <svg class="heading-swash" viewBox="0 0 220 18" fill="none" aria-hidden="true">
+            <path d="M8 10 Q110 18 212 8" stroke="#8a325c" stroke-width="2.4" stroke-linecap="round" />
+          </svg>
+
+          <p class="story-paragraph" id="storyText">
+            Dari sekian banyak orang di dunia, aku bersyukur semesta mempertemukan kita.
+          </p>
+          <span class="mini-heart-sep" aria-hidden="true">♡</span>
+
+          <div class="calendar-pill" aria-label="Tanggal jadian">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="4"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+              <circle cx="8.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+              <circle cx="12" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+              <circle cx="15.5" cy="14.5" r="1" fill="currentColor" stroke="none"></circle>
+            </svg>
+            <span id="anniversaryDateText">01 Januari 2025</span>
+          </div>
+          <p class="days-counter" id="daysCounterText"></p>
+        </div>
+
+        <!-- Right Polaroid + Love Envelope -->
+        <div class="story-media-col reveal-item delay-1">
+          <button type="button" class="polaroid story-polaroid polaroid-reveal" id="storyPolaroidBtn" aria-label="Perbesar foto cerita kita">
+            <span class="polaroid-pin" aria-hidden="true"></span>
+            <div class="polaroid-img-wrap">
+              <img src="assets/story-couple.jpg" alt="Pasangan anime memandang sunset" id="storyPhotoImg" />
+            </div>
+            <span class="polaroid-caption" id="storyCaptionText">You &amp; Me ♡</span>
+          </button>
+
+          <button type="button" class="love-envelope float-gentle" id="envelopeBtn" aria-label="Buka pesan rahasia dari amplop cinta">
+            <svg viewBox="0 0 120 88" width="96" height="70" fill="none">
+              <rect x="6" y="10" width="108" height="70" rx="10" fill="#ffd9ea" stroke="#a6436e" stroke-width="2.5" />
+              <path d="M10 16 L60 52 L110 16" fill="#ffc4df" stroke="#a6436e" stroke-width="2.5" stroke-linejoin="round" />
+              <path d="M10 76 L46 46 M110 76 L74 46" stroke="#a6436e" stroke-width="2" stroke-linecap="round" opacity="0.5" />
+              <path d="M60 59 C60 59 48 51 48 43.5 C48 39.5 51.2 37 54.5 37 C57 37 59 38.4 60 40.3 C61 38.4 63 37 65.5 37 C68.8 37 72 39.5 72 43.5 C72 51 60 59 60 59 Z" fill="#ff5e99" stroke="#a6436e" stroke-width="1.8" />
+            </svg>
+            <span class="envelope-hint">Klik surat</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Cloud Transition to Our Memories -->
+      <div class="cloud-divider cloud-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+          <path
+            d="M0,48 C80,8 175,16 245,54 C330,10 440,14 510,56 C590,12 700,12 780,54 C865,10 970,16 1050,56 C1135,14 1250,14 1330,54 C1385,28 1420,30 1440,42 L1440,96 L0,96 Z"
+            fill="#f7c6dc"
+          />
+          <path
+            d="M0,62 C85,28 180,32 255,66 C345,26 450,28 530,68 C615,28 725,28 805,66 C890,26 995,30 1075,68 C1160,28 1270,30 1350,66 C1400,44 1425,46 1440,56 L1440,96 L0,96 Z"
+            fill="#f2bdd7"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 3. OUR MEMORIES ==================== -->
+    <section id="our-memories" class="section memories-section">
+      <!-- Hanging Glowing Stars -->
+      <div class="hanging-stars" aria-hidden="true">
+        <div class="hang-star hs-1"><span class="hang-line"></span><span class="star-glow">★</span></div>
+        <div class="hang-star hs-2"><span class="hang-line"></span><span class="star-glow">★</span></div>
+        <div class="hang-star hs-3"><span class="hang-line"></span><span class="star-glow">★</span></div>
+        <div class="hang-star hs-4"><span class="hang-line"></span><span class="star-glow">★</span></div>
+        <div class="hang-star hs-5"><span class="hang-line"></span><span class="star-glow">★</span></div>
+        <div class="hang-star hs-6"><span class="hang-line"></span><span class="star-glow">★</span></div>
+      </div>
+
+      <div class="container memories-header reveal-item">
+        <h2 class="section-heading">
+          <span class="heading-heart-left" aria-hidden="true">♡</span>
+          <span id="memoriesTitleText">Our Memories</span>
+          <span class="heading-heart" aria-hidden="true">♡</span>
+        </h2>
+        <p class="section-subtitle" id="memoriesSubtitleText">Kumpulan kenangan indah kita... ♡</p>
+      </div>
+
+      <div class="memories-carousel-wrap reveal-item delay-1">
+        <button type="button" class="carousel-nav prev-btn" id="prevMemBtn" aria-label="Geser kenangan ke kiri">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <div class="memories-viewport" id="memoriesViewport">
+          <div class="memories-track" id="memoriesTrack">
+            <!-- Polaroid items rendered dynamically from CONFIG.memories -->
+          </div>
+        </div>
+
+        <button type="button" class="carousel-nav next-btn" id="nextMemBtn" aria-label="Geser kenangan ke kanan">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+
+      <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Navigasi halaman kenangan"></div>
+
+      <!-- Cloud Transition to Why I Love You -->
+      <div class="cloud-divider cloud-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path
+            d="M0,56 C70,12 165,18 235,58 C315,14 420,16 495,58 C575,14 685,12 765,56 C845,14 955,16 1035,58 C1115,12 1225,18 1305,56 C1370,26 1415,30 1440,46 L1440,100 L0,100 Z"
+            fill="#ffdced"
+          />
+          <path
+            d="M0,72 C80,32 175,36 250,72 C335,30 445,32 520,74 C605,32 710,30 795,72 C880,30 985,34 1065,74 C1150,32 1260,34 1345,72 C1395,50 1425,52 1440,62 L1440,100 L0,100 Z"
+            fill="#ffe9f3"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 4. WHY I LOVE YOU ==================== -->
+    <section id="why-love" class="section why-section">
+      <div class="container why-header reveal-item">
+        <h2 class="section-heading">
+          <span class="heading-heart-left" aria-hidden="true">♡</span>
+          <span id="whyTitleText">Why I Love You</span>
+          <span class="heading-heart" aria-hidden="true">♡</span>
+        </h2>
+        <p class="section-subtitle" id="whySubtitleText">Karena kamu... ♡</p>
+        <p class="why-tap-hint">Ketuk kartu untuk membaca pesan tersembunyi</p>
+      </div>
+
+      <div class="container why-layout">
+        <!-- Cute Bear Mascot on Left -->
+        <div class="why-mascot-wrap reveal-item">
+          <img
+            src="assets/why-mascot.png"
+            alt="Karakter lucu memeluk hati pink"
+            class="why-mascot float-gentle"
+          />
+        </div>
+
+        <!-- 4 Flip Cards -->
+        <div class="reasons-grid" id="reasonsGrid">
+          <!-- Cards rendered dynamically from CONFIG.reasons -->
+        </div>
+
+        <!-- Cute Tulips SVG on Right -->
+        <div class="why-tulips float-slow" aria-hidden="true">
+          <svg viewBox="0 0 110 130" width="94" height="112" fill="none">
+            <path d="M50 116 Q42 84 30 62" stroke="#6d9c76" stroke-width="4" stroke-linecap="round" />
+            <path d="M56 116 Q60 80 62 46" stroke="#6d9c76" stroke-width="4" stroke-linecap="round" />
+            <path d="M62 116 Q76 86 84 64" stroke="#6d9c76" stroke-width="4" stroke-linecap="round" />
+            <path d="M46 108 Q26 98 18 82 Q36 82 48 98" fill="#89bc90" stroke="#4f7c58" stroke-width="2" />
+            <path d="M66 108 Q84 96 94 82 Q76 82 64 98" fill="#89bc90" stroke="#4f7c58" stroke-width="2" />
+            <!-- Left Tulip -->
+            <path d="M18 54 C14 40, 22 30, 30 40 C36 28, 44 38, 40 54 C36 68, 22 68, 18 54 Z" fill="#ff9cc2" stroke="#9e4369" stroke-width="2.2" />
+            <!-- Center Tulip -->
+            <path d="M48 38 C44 22, 54 12, 62 24 C70 12, 80 22, 76 38 C72 54, 52 54, 48 38 Z" fill="#ff84b3" stroke="#9e4369" stroke-width="2.2" />
+            <!-- Right Tulip -->
+            <path d="M72 56 C68 42, 76 32, 84 42 C90 30, 98 40, 94 56 C90 70, 76 70, 72 56 Z" fill="#ffb0cf" stroke="#9e4369" stroke-width="2.2" />
+            <!-- Soft hill -->
+            <ellipse cx="56" cy="118" rx="46" ry="12" fill="#f5c0d8" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cloud Transition to Dark Purple Night Sky -->
+      <div class="cloud-divider cloud-bottom" aria-hidden="true">
+        <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+          <path
+            d="M0,44 C90,10 180,18 260,54 C350,12 465,16 550,56 C645,14 760,12 850,54 C940,12 1060,18 1150,56 C1245,14 1355,18 1440,48 L1440,100 L0,100 Z"
+            fill="#5d427f"
+          />
+          <path
+            d="M0,62 C95,28 195,34 275,68 C370,26 485,30 570,70 C665,28 780,26 870,68 C960,26 1080,32 1170,70 C1265,28 1365,34 1440,62 L1440,100 L0,100 Z"
+            fill="#3e2d68"
+          />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ==================== 5. FOREVER WITH YOU ==================== -->
+    <section id="forever" class="section forever-section">
+      <div class="forever-bg parallax-layer" data-speed="0.18" aria-hidden="true">
+        <img src="assets/forever-bg.jpg" alt="" class="bg-img forever-bg-img" />
+      </div>
+      <div class="forever-overlay" aria-hidden="true"></div>
+      <div class="stars-layer" id="foreverStars" aria-hidden="true"></div>
+      <div class="hearts-layer" id="foreverHearts" aria-hidden="true"></div>
+
+      <div class="container forever-content">
+        <h2 class="forever-title reveal-item">
+          <span id="foreverTitleText">Forever With You</span>
+          <span class="title-heart" aria-hidden="true">♡</span>
+        </h2>
+
+        <p class="forever-message reveal-item delay-1" id="foreverMessageText">
+          Aku nggak tahu bagaimana masa depan kita nanti, tapi aku berharap masih bisa merayakan banyak anniversary bersamamu.
+        </p>
+
+        <div class="love-brush-banner reveal-item delay-2">
+          <p class="brush-small" id="foreverBannerSmall">Thank you for being part of my life.</p>
+          <p class="brush-big" id="foreverBannerBig">I love you! ♡</p>
+        </div>
+
+        <button type="button" class="glow-pill-btn always-btn reveal-item delay-2" id="alwaysTogetherBtn">
+          <span id="foreverButtonText">Always Together ♡</span>
+        </button>
+
+        <p class="footer-note">Dibuat dengan penuh cinta untuk kita berdua ♡</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Back To Top Button -->
+  <button type="button" id="backToTopBtn" class="back-to-top" aria-label="Kembali ke atas">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- Lightbox Modal for Photos -->
+  <div id="lightbox" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-label="Pratinjau foto kenangan">
+    <button type="button" class="modal-close" id="lightboxClose" aria-label="Tutup pratinjau">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Foto sebelumnya">‹</button>
+    <div class="lightbox-card">
+      <div class="lightbox-polaroid">
+        <img id="lightboxImg" src="" alt="" />
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <p class="lightbox-date" id="lightboxDate"></p>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Foto berikutnya">›</button>
+  </div>
+
+  <!-- Secret Letter Modal (Envelope) -->
+  <div id="letterModal" class="modal-backdrop" hidden aria-modal="true" role="dialog" aria-label="Surat cinta rahasia">
+    <div class="letter-card">
+      <button type="button" class="modal-close letter-close" id="letterClose" aria-label="Tutup surat">×</button>
+      <div class="letter-heart-seal" aria-hidden="true">♡</div>
+      <h3 class="letter-title">Untuk Kamu Tersayang</h3>
+      <p class="letter-body" id="letterBodyText"></p>
+      <p class="letter-sign" id="letterSignText">Selamanya milikmu ♡</p>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
